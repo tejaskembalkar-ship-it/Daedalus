@@ -1,33 +1,18 @@
-# Daedalus — Self-Improving AI Agent Runtime
+# Daedalus
 
-**A durable, self-improving agent runtime with cross-session memory, skill creation, and scheduled automations.**
+> Self-improving AI agent runtime: durable memory, skill creation from real workflows, scheduled automations, parallel subagents, and model-agnostic execution.
 
-Built and maintained by Tejas Kembalkar.
+**What it does.** Daedalus is the runtime that makes the platform get better the more it's used. It remembers across sessions, turns repeated workflows into reusable skills (SKILL.md standard, progressive disclosure), spawns parallel subagents for throughput, and runs scheduled jobs unattended (e.g., 7am list-building).
 
-## What it does
+**Key capabilities.**
+- Durable cross-session memory
+- Skill creation from real workflows → reusable, versioned skills
+- Scheduled, unattended automations
+- Parallel subagents; model-agnostic execution (Claude / OpenAI)
 
-Daedalus (Hermes Agent) is a durable, self-improving AI agent runtime. A one-off prompt forgets everything between sessions and never gets better. Daedalus remembers context across sessions, creates and refines skills from real workflows, searches its own past conversations, and runs scheduled automations unattended on infrastructure that costs almost nothing when idle.
+**Stack.** Python · SKILL.md standard · MCP-compatible.
 
-In plain terms: **Daedalus turns a disposable chat into a teammate that compounds in value the more you use it**, and can run routine workflows on a schedule without manual intervention.
-
-## Key features
-
-| Capability | What it does |
-|---|---|
-| **Closed learning loop** | Creates and improves skills from real workflows |
-| **Shared skill library** | Skills are versioned, reusable, and improve over time |
-| **Scheduled automations** | Built-in cron runs list-building, re-engagement, and reporting unattended |
-| **Cross-session memory** | Recalls prior context on any task or account |
-| **Parallel subagents** | Runs multiple research workstreams at once |
-| **Model-agnostic** | Use OpenAI, Anthropic, or your own endpoint; switch models with one command |
-
-## Architecture
-
-```
-Research → Orchestration → Daedalus (run + learn) → Governance
-```
-
-Daedalus is the engine room: it runs workflows, remembers everything, learns from what works, and executes scheduled automations unattended.
+**Status.** Active development. Built and maintained by Tejas Kembalkar.
 
 ---
 
