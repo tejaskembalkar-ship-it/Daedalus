@@ -1,55 +1,33 @@
-# Hermes Agent — Self-Improving Sales Agent Runtime
+# Daedalus — Self-Improving AI Agent Runtime
 
-> **Internal Avalara GTM Engineering — Business Case**
-> Audience: Sales Ops & GTM Leadership · One of four repositories in the Avalara GTM agent platform
+**A durable, self-improving agent runtime with cross-session memory, skill creation, and scheduled automations.**
 
----
+Built and maintained by Tejas Kembalkar.
 
-## Executive summary
+## What it does
 
-Hermes is the **durable, self-improving runtime** that the Avalara sales agent runs on. A one-off prompt forgets everything between sessions and never gets better. Hermes remembers every account, creates and refines skills from real workflows, searches its own past conversations, and runs scheduled automations unattended on infrastructure that costs almost nothing when idle.
+Daedalus (Hermes Agent) is a durable, self-improving AI agent runtime. A one-off prompt forgets everything between sessions and never gets better. Daedalus remembers context across sessions, creates and refines skills from real workflows, searches its own past conversations, and runs scheduled automations unattended on infrastructure that costs almost nothing when idle.
 
-In plain terms: **Hermes is what turns the sales agent from a disposable chat into a teammate that compounds in value the more the team uses it** — and runs routine prospecting at 7am without anyone touching it.
+In plain terms: **Daedalus turns a disposable chat into a teammate that compounds in value the more you use it**, and can run routine workflows on a schedule without manual intervention.
 
----
+## Key features
 
-## What it does, what we achieve, and the benefit to Avalara
+| Capability | What it does |
+|---|---|
+| **Closed learning loop** | Creates and improves skills from real workflows |
+| **Shared skill library** | Skills are versioned, reusable, and improve over time |
+| **Scheduled automations** | Built-in cron runs list-building, re-engagement, and reporting unattended |
+| **Cross-session memory** | Recalls prior context on any task or account |
+| **Parallel subagents** | Runs multiple research workstreams at once |
+| **Model-agnostic** | Use OpenAI, Anthropic, or your own endpoint; switch models with one command |
 
-| Capability | What it does | Benefit to Avalara |
-|---|---|---|
-| **Closed learning loop** | Creates and improves skills from real rep workflows | Qualification and outreach quality rises the longer the team uses it |
-| **Shared skill library** | Skills (objection handling, discovery, email formulas) are versioned and reusable | Best practices scale from one top rep to the whole org |
-| **Scheduled automations** | Built-in cron runs daily list-building, lead re-engagement, and reporting | A 7am pipeline of qualified accounts with no manual effort |
-| **Cross-session memory** | Recalls prior context on any account | The agent never re-researches; reps pick up where they left off |
-| **Parallel subagents** | Runs multiple research workstreams at once | Account research scales without a linear time cost |
-| **Model-agnostic** | Use OpenAI, Anthropic, or an internal endpoint | No vendor lock-in; switch models with one command |
-
----
-
-## Productivity & revenue impact
-
-Hermes is the **scale-and-compounding multiplier** — it makes the platform's per-rep gains repeatable across the whole team, around the clock.
-
-| Lever | Manual baseline | With Hermes | Impact |
-|---|---|---|---|
-| Routine prospecting (list-building, re-engagement, reporting) | Hours of rep/manager time daily | Runs unattended on a schedule | Reps redeploy time into live selling conversations |
-| Knowledge retention | Lost between sessions and reps | Persisted and shared as skills | The platform gets measurably better every week |
-| Account memory | Re-researched repeatedly | Recalled instantly | Less duplicated work, faster cycle time |
-| Coverage | Limited to a rep's working hours | 24/7 scheduled automations | More qualified accounts surfaced per week |
-
-**Net effect:** Hermes takes the **~$79K–$119K per-rep/year incremental new-business bookings** the GTM-project engine targets and makes it (a) repeatable across every rep, (b) compounding over time as skills improve, and (c) partly automated so it runs even when reps are asleep.
-
-> **Model basis** (Avalara internal, FY25–FY26 via Glean): new-business ASP ~$11K, Stage 1→Closed-Won win rate ~30%, MQL→SQL conversion 53%. Conservative planning figures built on Avalara's real ratios, not booked results.
-
----
-
-## Where it fits in the system
+## Architecture
 
 ```
-Scrapling (research) → GTM-project (qualify + write) → hermes-agent (run + learn) → ECC (govern + improve)
+Research → Orchestration → Daedalus (run + learn) → Governance
 ```
 
-Hermes is the engine room: it runs the motion, remembers everything, learns from what works, and executes scheduled automations unattended.
+Daedalus is the engine room: it runs workflows, remembers everything, learns from what works, and executes scheduled automations unattended.
 
 ---
 
@@ -72,7 +50,7 @@ Use any model and provider you want, including OpenAI, Anthropic, or your own en
 ### Linux, macOS, WSL2
 
 ```bash
-curl -fsSL <your-internal-remote>/hermes-agent/main/scripts/install.sh | bash
+curl -fsSL https://github.com/tejaskembalkar-ship-it/Daedalus/raw/main/scripts/install.sh | bash
 ```
 
 ### Windows (native, PowerShell)
@@ -82,7 +60,7 @@ curl -fsSL <your-internal-remote>/hermes-agent/main/scripts/install.sh | bash
 Run this in PowerShell:
 
 ```powershell
-iex (irm <your-internal-remote>/hermes-agent/main/scripts/install.ps1)
+iex (irm https://github.com/tejaskembalkar-ship-it/Daedalus/raw/main/scripts/install.ps1)
 ```
 
 The installer handles everything: uv, Python 3.11, Node.js, ripgrep, ffmpeg, and a portable Git Bash (unpacked to `%LOCALAPPDATA%\hermes\git`, no admin required, completely isolated from any system Git install). If you already have Git installed, the installer detects it and uses that instead.
@@ -122,13 +100,13 @@ Hermes has two entry points: start the terminal UI with `hermes`, or run the gat
 | Browse skills                  | `/skills` or `/<skill-name>`                  |
 | Interrupt current work         | `Ctrl+C` or send a new message                |
 
-## Contributing (internal)
+## Contributing
 
 Quick start for contributors, clone and go with `setup-hermes.sh`:
 
 ```bash
-git clone <your-internal-remote>/hermes-agent.git
-cd hermes-agent
+git clone https://github.com/tejaskembalkar-ship-it/Daedalus.git
+cd Daedalus
 ./setup-hermes.sh     # installs uv, creates venv, installs .[all], symlinks ~/.local/bin/hermes
 ./hermes              # auto-detects the venv, no need to `source` first
 ```
@@ -142,6 +120,10 @@ source .venv/bin/activate
 uv pip install -e ".[all,dev]"
 scripts/run_tests.sh
 ```
+
+## Credits / Attribution
+
+Daedalus is derived from [Hermes Agent](https://github.com/NousResearch/hermes-agent) by Nous Research. See [LICENSE](LICENSE) for license terms.
 
 ## License
 
